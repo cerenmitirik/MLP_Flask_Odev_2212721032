@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sağlık Sigortası Tahmini (TR)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center; /* Ortalamayı düzelttik */
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        h2 { color: #c0392b; margin-bottom: 10px; }
+        p { color: #7f8c8d; margin-bottom: 20px; }
+        label { display: block; margin: 15px 0 5px; color: #34495e; text-align: left; font-weight: 600; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        /* Negatif sayı engelleme görseli */
+        input:invalid { border-color: red; }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background-color: #c0392b; /* Türk Kırmızısı :) */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #a93226; }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #d5f5e3;
+            color: #196f3d;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            border: 1px solid #abebc6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🇹🇷 Sigorta Primi Hesapla</h2>
+        <p>Türkiye standartlarına göre tahmini yıllık maliyet.</p>
+        
+        <form action="/predict" method="post">
+            
+            <label>Yaşınız:</label>
+            <input type="number" name="age" required placeholder="Örn: 30" min="0" max="120">
+
+            <label>Vücut Kitle İndeksi (BMI):</label>
+            <input type="number" step="0.01" name="bmi" required placeholder="Örn: 24.5" min="10" max="60">
+
+            <label>Çocuk Sayısı:</label>
+            <input type="number" name="children" required placeholder="Örn: 0" min="0" max="20">
+
+            <label>Sigara Kullanıyor musunuz?</label>
+            <select name="smoker" required>
+                <option value="0">Hayır, kullanmıyorum</option>
+                <option value="1">Evet, kullanıyorum</option>
+            </select>
+
+            <label>Yaşadığınız Bölge:</label>
+            <select name="region" required>
+                <option value="marmara">Marmara (İstanbul, Bursa vb.)</option>
+                <option value="ege">Ege (İzmir, Muğla vb.)</option>
+                <option value="ic_anadolu">İç Anadolu (Ankara, Konya vb.)</option>
+                <option value="akdeniz">Akdeniz (Antalya, Adana vb.)</option>
+                <option value="diger">Doğu / G.Doğu / Karadeniz</option>
+            </select>
+
+            <button type="submit">TUTARI HESAPLA (TL)</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
